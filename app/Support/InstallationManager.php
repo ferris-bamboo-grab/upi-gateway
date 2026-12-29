@@ -1417,7 +1417,7 @@ class InstallationManager
             'database.connections.mysql.port' => $data['db_port'],
             'database.connections.mysql.database' => $data['db_database'],
             'database.connections.mysql.username' => $data['db_username'],
-            'database.connections.mysql.password' => $data['db_password'] ?? '',
+            'database.connections.mysql.password' => $data['db_password'] ?? '', 'database.connections.mysql.options' => [(PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => '/etc/ssl/certs/ca-certificates.crt', (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT) => false],
         ]);
 
         DB::purge('mysql');
@@ -1547,7 +1547,7 @@ class InstallationManager
             'DB_PORT' => (string) ($data['db_port'] ?? '3306'),
             'DB_DATABASE' => $this->envValue($data['db_database']),
             'DB_USERNAME' => $this->envValue($data['db_username'] ?? ''),
-            'DB_PASSWORD' => $this->envValue($data['db_password'] ?? ''),
+            'DB_PASSWORD' => $this->envValue($data['db_password'] ?? ''), 'MYSQL_ATTR_SSL_CA' => '/etc/ssl/certs/ca-certificates.crt',
         ];
 
         foreach ($replacements as $key => $value) {
