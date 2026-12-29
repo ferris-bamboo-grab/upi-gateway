@@ -232,9 +232,9 @@ if (! $alreadyInstalled && file_exists($baseDir.'/vendor/autoload.php')) {
 
 $showCompletion = $alreadyInstalled
     && ($_GET['step'] ?? '') === 'done'
-    && ! empty($_SESSION['_installer_completed']);
+    && ! empty($_SESSION['_installer_completed']); $installerSessionActive = !empty($_SESSION['_installer_setup_authorized']) || !empty($_SESSION['_installer_db_configured']);
 
-if ($alreadyInstalled && ! $showCompletion) {
+if ($alreadyInstalled && ! $showCompletion && ! $installerSessionActive) {
     http_response_code(403);
     header('Content-Type: text/html; charset=utf-8');
     ?>
